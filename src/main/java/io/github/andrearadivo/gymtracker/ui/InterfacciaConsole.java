@@ -47,6 +47,9 @@ public class InterfacciaConsole {
             """;
     private static final int ULTIMA_OPZIONE = 8;
 
+    /** Come trattare la scheda attuale quando si carica un file. */
+    private enum ModalitaCaricamento { SOSTITUISCI, UNISCI, ANNULLA }
+
     private final LettoreInput input;
     private final PrintStream out;
     private final GestoreScheda scheda;
@@ -233,48 +236,14 @@ public class InterfacciaConsole {
             out.println("ERRORE: il file \"" + file + "\" non esiste.");
             return;
         }
-
-        boolean sostituisci = true;
-        if (!scheda.isVuota()) {
-            out.println("La scheda attuale contiene " + descriviNumeroEsercizi(scheda.getNumeroEsercizi())
-                    + (modificheNonSalvate ? " con modifiche non salvate." : "."));
-            out.println("1) Sostituiscila con quella del file");
-            out.println("2) Aggiungi gli esercizi del file a quelli attuali");
-            out.println("0) Annulla");
-            int scelta = input.leggiIntero("Scelta: ", 0, 2);
-            if (scelta == 0) {
-                out.println("Caricamento annullato.");
-                return;
-            }
-            sostituisci = scelta == 1;
-        }
-
-        // Per sostituire la scheda si carica prima il file in una scheda temporanea: quella attuale
-        // viene sostituita solo se la lettura riesce e trova almeno un esercizio valido.
-        GestoreScheda destinazione = sostituisci ? new GestoreScheda(scheda.getCapacita()) : scheda;
-        RisultatoCaricamento risultato;
-        try {
-            risultato = GestoreFile.caricaDaFile(file, destinazione);
-        } catch (IOException e) {
-            out.println("ERRORE: impossibile leggere il file: " + descriviErrore(e));
+        ModalitaCaricamento modalita = scheda.isVuota()
+                ? ModalitaCaricamento.SOSTITUISCI
+                : chiediModalitaCaricamento();
+        if (modalita == ModalitaCaricamento.ANNULLA) {
+            out.println("Caricamento annullato.");
             return;
         }
-
-        if (risultato.eserciziCaricati() == 0) {
-            out.println("Nessun esercizio valido nel file: la scheda non è stata modificata.");
-        } else {
-            if (sostituisci) {
-                scheda.svuota();
-                for (Esercizio esercizio : destinazione.getEsercizi()) {
-                    scheda.aggiungiEsercizio(esercizio);
-                }
-                modificheNonSalvate = false;
-            } else {
-                modificheNonSalvate = true;
-            }
-            out.println("Esercizi caricati da \"" + file + "\": " + risultato.eserciziCaricati() + ".");
-        }
-        stampaAvvisi(risultato.avvisi());
+        importaDaFile(file, modalita == ModalitaCaricamento.SOSTITUISCI);
     }
 
     /** Opzione 8: modifica il carico di un esercizio con i pesi. */
@@ -370,6 +339,56 @@ public class InterfacciaConsole {
             out.println("Operazione annullata.");
         }
         return selezionato;
+    }
+
+    /** Chiede se gli esercizi del file devono sostituire quelli della scheda o aggiungersi a essi. */
+    private ModalitaCaricamento chiediModalitaCaricamento() {
+        out.println("La scheda attuale contiene " + descriviNumeroEsercizi(scheda.getNumeroEsercizi())
+                + (modificheNonSalvate ? " con modifiche non salvate." : "."));
+        out.println("1) Sostituiscila con quella del file");
+        out.println("2) Aggiungi gli esercizi del file a quelli attuali");
+        out.println("0) Annulla");
+        return switch (input.leggiIntero("Scelta: ", 0, 2)) {
+            case 1 -> ModalitaCaricamento.SOSTITUISCI;
+            case 2 -> ModalitaCaricamento.UNISCI;
+            default -> ModalitaCaricamento.ANNULLA;
+        };
+    }
+
+    /**
+     * Carica gli esercizi del file nella scheda e mostra l'esito.
+     * <p>
+     * Per sostituire la scheda, il file viene prima caricato in una scheda temporanea:
+     * quella attuale cambia solo se la lettura riesce e trova almeno un esercizio valido.
+     *
+     * @param file        file da leggere
+     * @param sostituisci {@code true} per sostituire gli esercizi attuali,
+     *                    {@code false} per aggiungere quelli del file
+     */
+    private void importaDaFile(Path file, boolean sostituisci) {
+        GestoreScheda destinazione = sostituisci ? new GestoreScheda(scheda.getCapacita()) : scheda;
+        RisultatoCaricamento risultato;
+        try {
+            risultato = GestoreFile.caricaDaFile(file, destinazione);
+        } catch (IOException e) {
+            out.println("ERRORE: impossibile leggere il file: " + descriviErrore(e));
+            return;
+        }
+
+        if (risultato.eserciziCaricati() == 0) {
+            out.println("Nessun esercizio valido nel file: la scheda non è stata modificata.");
+        } else {
+            if (sostituisci) {
+                scheda.svuota();
+                for (Esercizio esercizio : destinazione.getEsercizi()) {
+                    scheda.aggiungiEsercizio(esercizio);
+                }
+            }
+            // Dopo una sostituzione la scheda corrisponde al file; dopo un'unione no.
+            modificheNonSalvate = !sostituisci;
+            out.println("Esercizi caricati da \"" + file + "\": " + risultato.eserciziCaricati() + ".");
+        }
+        stampaAvvisi(risultato.avvisi());
     }
 
     /** Chiede come modificare il carico dell'esercizio e applica la modifica. */
