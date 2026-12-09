@@ -192,6 +192,9 @@ ogni scelta. In breve:
 
 ## Dalla versione d'esame alla v2
 
+La versione 1 l'ho scritta da solo per l'esame. La versione 2 è stata rifattorizzata con l'aiuto
+di un assistente AI, e ho rivisto e studiato ogni modifica.
+
 | | v1, consegna d'esame | v2, questa versione |
 | --- | --- | --- |
 | Struttura | 6 classi nel package predefinito | `Main` più 11 tipi in 5 package |

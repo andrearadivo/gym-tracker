@@ -188,6 +188,9 @@ In short:
 
 ## From the exam version to v2
 
+I wrote version 1 on my own for the exam. Version 2 was refactored with the help of an AI
+assistant, and I reviewed and studied every change.
+
 | | v1, exam submission | v2, this version |
 | --- | --- | --- |
 | Structure | 6 classes in the default package | `Main` plus 11 types in 5 packages |
