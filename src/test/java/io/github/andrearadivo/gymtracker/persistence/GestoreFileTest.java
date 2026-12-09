@@ -244,6 +244,15 @@ class GestoreFileTest {
         assertFalse(Files.readString(file, StandardCharsets.UTF_8).contains("contenuto precedente"));
     }
 
+    @Test
+    void ilFileDiEsempioDellaDocumentazioneEValido() throws IOException {
+        RisultatoCaricamento risultato =
+                GestoreFile.caricaDaFile(Path.of("examples", "scheda-esempio.txt"), scheda);
+
+        assertEquals(8, risultato.eserciziCaricati());
+        assertEquals(List.of(), risultato.avvisi());
+    }
+
     @ParameterizedTest
     @CsvSource({
             "scheda,             scheda.txt",
