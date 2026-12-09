@@ -1,0 +1,16 @@
+# Scheda di esempio per Gym Tracker: sessione "Push + cardio".
+# Per caricarla scegli l'opzione 7 del menu e inserisci: examples/scheda-esempio
+#
+# Formato (un esercizio per riga, campi separati da ';'):
+# PESI;nome;gruppo muscolare;serie;ripetizioni;carico in kg
+# CARDIO;nome;minuti;zona cardio da 1 a 5
+# Le righe vuote e quelle che iniziano con '#' vengono ignorate.
+
+PESI;Panca piana;Petto;4;8;80.0
+PESI;Panca inclinata con manubri;Petto;3;10;26.0
+PESI;Military press;Spalle;4;6;45.0
+PESI;Alzate laterali;Spalle;3;15;10.0
+PESI;Dip alle parallele;Tricipiti;3;10;0.0
+PESI;French press;Tricipiti;3;12;25.0
+CARDIO;Tapis roulant;15;2
+CARDIO;Vogatore;10;4
