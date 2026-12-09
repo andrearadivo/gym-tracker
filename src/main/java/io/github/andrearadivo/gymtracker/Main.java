@@ -1,3 +1,11 @@
+package io.github.andrearadivo.gymtracker;
+
+import io.github.andrearadivo.gymtracker.model.Esercizio;
+import io.github.andrearadivo.gymtracker.model.EsercizioCardio;
+import io.github.andrearadivo.gymtracker.model.EsercizioPesi;
+import io.github.andrearadivo.gymtracker.persistence.GestoreFile;
+import io.github.andrearadivo.gymtracker.service.GestoreScheda;
+
 import java.util.Scanner;
 public class Main{
 	public static void main(String[] args){

@@ -16,17 +16,18 @@ prepared for a portfolio-ready release.
 
 - Java Development Kit 17 or later
 
-## Compile
+## Build
 
 ```bash
-javac -encoding UTF-8 -d out src/*.java
+./mvnw package
+```
 
 ## Run
 
 ```bash
+java -jar target/gym-tracker.jar
+```
 
-java -cp out Main
-
-##License
+## License
 
 This project is licensed under the MIT License.

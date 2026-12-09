@@ -1,3 +1,5 @@
+package io.github.andrearadivo.gymtracker.model;
+
 public class EsercizioPesi extends Esercizio{
 	private int serie;
 	private int ripetizioni;

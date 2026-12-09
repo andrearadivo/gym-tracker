@@ -1,3 +1,10 @@
+package io.github.andrearadivo.gymtracker.persistence;
+
+import io.github.andrearadivo.gymtracker.model.Esercizio;
+import io.github.andrearadivo.gymtracker.model.EsercizioCardio;
+import io.github.andrearadivo.gymtracker.model.EsercizioPesi;
+import io.github.andrearadivo.gymtracker.service.GestoreScheda;
+
 import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.io.FileReader;

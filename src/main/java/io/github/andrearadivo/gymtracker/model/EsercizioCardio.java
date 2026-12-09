@@ -1,3 +1,5 @@
+package io.github.andrearadivo.gymtracker.model;
+
 public class EsercizioCardio extends Esercizio{
 
 	private int minuti;

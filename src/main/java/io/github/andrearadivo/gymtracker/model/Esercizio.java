@@ -1,3 +1,5 @@
+package io.github.andrearadivo.gymtracker.model;
+
 public abstract class Esercizio{
 
 	private String nome;

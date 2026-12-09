@@ -1,3 +1,7 @@
+package io.github.andrearadivo.gymtracker.service;
+
+import io.github.andrearadivo.gymtracker.model.Esercizio;
+
 public class GestoreScheda{
 
 	private Esercizio[] scheda = new Esercizio[100];
