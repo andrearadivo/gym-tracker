@@ -1,67 +1,67 @@
 package io.github.andrearadivo.gymtracker.model;
 
-public class EsercizioCardio extends Esercizio{
+import java.util.Objects;
 
-	private int minuti;
-	private int zonaCardio;
+/**
+ * Esercizio cardiovascolare: corsa, bici, vogatore, ellittica...
+ * <p>
+ * Il volume è dato dai minuti di attività moltiplicati per il coefficiente di sforzo
+ * della zona cardio in cui si è svolta la maggior parte dell'esercizio.
+ */
+public class EsercizioCardio extends Esercizio {
 
-	public EsercizioCardio(String nome, int minuti, int zonaCardio){
+    /** Gruppo muscolare assegnato a tutti gli esercizi cardio. */
+    public static final String GRUPPO_CARDIO = "Cardio";
 
-		super(nome, "Cardio");
-		this.minuti = minuti;
-		this.zonaCardio = zonaCardio;
+    private int minuti;
+    private ZonaCardio zonaCardio;
 
-	}
-	public void setZonaCardio(int zonaCardio){
-		if(zonaCardio>0 && zonaCardio<6){
-			this.zonaCardio = zonaCardio;
-		}
-	}
+    /**
+     * Crea un esercizio cardio.
+     *
+     * @param nome       nome dell'esercizio
+     * @param minuti     durata in minuti, maggiore di zero
+     * @param zonaCardio zona cardio in cui si è svolta la maggior parte dell'esercizio
+     * @throws IllegalArgumentException se uno dei valori non è valido
+     */
+    public EsercizioCardio(String nome, int minuti, ZonaCardio zonaCardio) {
+        super(nome, GRUPPO_CARDIO);
+        this.minuti = validaPositivo(minuti, "La durata in minuti");
+        this.zonaCardio = Objects.requireNonNull(zonaCardio, "La zona cardio è obbligatoria.");
+    }
 
-	public void setMinuti(int minuti){
-		if(minuti>0){
-			this.minuti = minuti;
-		}
-	}
+    public int getMinuti() {
+        return minuti;
+    }
 
-	public int getZonaCardio(){
-		return zonaCardio;
-	}
+    /**
+     * @param minuti nuova durata in minuti, maggiore di zero
+     * @throws IllegalArgumentException se il valore non è valido
+     */
+    public void setMinuti(int minuti) {
+        this.minuti = validaPositivo(minuti, "La durata in minuti");
+    }
 
-	public int getMinuti(){
-		return minuti;
-	}
+    public ZonaCardio getZonaCardio() {
+        return zonaCardio;
+    }
 
-	@Override
-	public double calcolaVolume(){
-		double moltiplicatore;
-		switch(zonaCardio){
-		case 1:
-			moltiplicatore = 0.8;
-			break;
-		case 2:
-			moltiplicatore = 1.0;
-			break;
-		case 3:
-			moltiplicatore = 1.2;
-			break;
-		case 4:
-			moltiplicatore = 1.5;
-			break;
-		case 5:
-			moltiplicatore = 2.0;
-			break;
-		default:
-			moltiplicatore = 1.0;
-		}
+    public void setZonaCardio(ZonaCardio zonaCardio) {
+        this.zonaCardio = Objects.requireNonNull(zonaCardio, "La zona cardio è obbligatoria.");
+    }
 
+    /**
+     * Calcola il volume come minuti × coefficiente di sforzo della zona cardio.
+     *
+     * @return il volume dell'esercizio
+     */
+    @Override
+    public double calcolaVolume() {
+        return minuti * zonaCardio.getCoefficiente();
+    }
 
-		return minuti*moltiplicatore;
-	}
-
-	@Override
-	public String toString(){
-		return super.toString() + "->" + minuti + "min in Zona " +zonaCardio; 
-	}
-
+    @Override
+    public String toString() {
+        return super.toString() + " -> " + minuti + " min in " + zonaCardio;
+    }
 }
